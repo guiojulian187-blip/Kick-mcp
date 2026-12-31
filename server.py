@@ -14,7 +14,7 @@ import httpx
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
-from lyxel_editor import analyze_video, probe_video, render_clip
+from lyxel_editor import analyze_video, auto_edit_video, probe_video, render_clip
 
 load_dotenv()
 
@@ -168,5 +168,21 @@ async def lyxel_render_clip(
     """Exporta un clip vertical 1080x1920 con audio normalizado y subtítulos si hay transcripción."""
     try:
         return render_clip(video_path, output_path, start_seconds, duration_seconds, transcript)
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+@mcp.tool()
+async def lyxel_auto_edit(
+    video_path: str,
+    output_dir: str,
+    clip_seconds: int = 35,
+    top_n: int = 5,
+    model_size: str = "tiny",
+    language: str = "es",
+) -> dict[str, Any]:
+    """Analiza una grabación local y exporta automáticamente los mejores clips verticales."""
+    try:
+        return auto_edit_video(video_path, output_dir, clip_seconds, top_n, model_size, language)
     except Exception as exc:
         return {"ok": False, "error": str(exc)}
