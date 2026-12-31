@@ -71,6 +71,9 @@ async def kick_api_status() -> dict[str, Any]:
         "capabilities": [
             "buscar transmisiones en directo",
             "consultar directos por ID de usuario",
+            "analizar grabaciones locales con transcripción",
+            "clasificar momentos destacados",
+            "exportar clips verticales con subtítulos y audio normalizado",
         ],
         "not_available_in_official_api": [
             "listar VODs",
