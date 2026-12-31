@@ -46,6 +46,7 @@ Configura tu cliente MCP para ejecutar `python /ruta/completa/Kick-mcp/server.py
 
 ## Herramientas MCP
 
+- `kick_get_channel`
 - `kick_search_livestreams`
 - `kick_get_user_livestreams`
 - `kick_api_status`
