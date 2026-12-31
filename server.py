@@ -14,6 +14,8 @@ import httpx
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
+from lyxel_editor import analyze_video, probe_video, render_clip
+
 load_dotenv()
 
 mcp = FastMCP("Kick MCP")
@@ -129,3 +131,42 @@ async def kick_get_user_livestreams(user_ids: list[int]) -> dict[str, Any]:
 
 if __name__ == "__main__":
     mcp.run()
+
+
+@mcp.tool()
+async def lyxel_probe_video(video_path: str) -> dict[str, Any]:
+    """Lee metadatos de un archivo de vídeo local usando FFprobe."""
+    try:
+        return {"ok": True, **probe_video(video_path)}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+@mcp.tool()
+async def lyxel_find_highlights(
+    video_path: str,
+    clip_seconds: int = 35,
+    model_size: str = "tiny",
+    language: str = "es",
+    top_n: int = 8,
+) -> dict[str, Any]:
+    """Transcribe un vídeo local y propone momentos destacados ordenados por puntuación."""
+    try:
+        return {"ok": True, **analyze_video(video_path, clip_seconds, model_size, language, top_n)}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+@mcp.tool()
+async def lyxel_render_clip(
+    video_path: str,
+    output_path: str,
+    start_seconds: float,
+    duration_seconds: float = 35,
+    transcript: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Exporta un clip vertical 1080x1920 con audio normalizado y subtítulos si hay transcripción."""
+    try:
+        return render_clip(video_path, output_path, start_seconds, duration_seconds, transcript)
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
