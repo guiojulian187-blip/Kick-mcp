@@ -73,7 +73,9 @@ Configura tu cliente MCP para ejecutar python /ruta/completa/Kick-mcp/server.py 
 2. Ejecuta lyxel_probe_video para comprobar duración y resolución.
 3. Ejecuta lyxel_find_highlights con el archivo local. El modelo tiny reduce consumo de RAM/CPU.
 4. Revisa las marcas de tiempo sugeridas.
-5. Ejecuta lyxel_render_clip con el inicio, duración y transcripción devuelta para crear un MP4 vertical.\n\nTambién puedes usar lyxel_auto_edit para analizar y exportar en una sola operación los mejores 5 clips (ajustable), listos en formato vertical.
+5. Ejecuta lyxel_render_clip con el inicio, duración y transcripción devuelta para crear un MP4 vertical.
+
+También puedes usar lyxel_auto_edit para analizar y exportar en una sola operación los mejores 5 clips (ajustable), listos en formato vertical.
 
 ## Seguridad y privacidad
 
