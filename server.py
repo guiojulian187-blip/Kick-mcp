@@ -81,25 +81,34 @@ async def kick_api_status() -> dict[str, Any]:
 
 @mcp.tool()
 async def kick_search_livestreams(
-    query: str = "",
-    category_id: int | None = None,
-    language: str | None = None,
-    limit: int = 20,
+    category_id: list[int] | None = None,
+    language_code: list[str] | None = None,
+    limit: int = 100,
+    cursor: str | None = None,
 ) -> dict[str, Any]:
-    """Busca directos usando el endpoint oficial paginado de Kick.
+    """Lista directos activos con filtros oficiales y paginación por cursor.
 
-    query puede contener texto de búsqueda si el endpoint lo admite.
-    limit se limita a 1..50 para evitar solicitudes excesivas.
+    Para buscar un canal concreto, usa kick_get_channel y luego
+    kick_get_user_livestreams con su broadcaster_user_id.
     """
-    safe_limit = max(1, min(int(limit), 50))
+    safe_limit = max(1, min(int(limit), 1000))
     params: dict[str, Any] = {"limit": safe_limit}
-    if query.strip():
-        params["query"] = query.strip()
-    if category_id is not None:
-        params["category_id"] = int(category_id)
-    if language and language.strip():
-        params["language"] = language.strip()
+    if category_id:
+        params["category_id"] = [int(value) for value in category_id[:25]]
+    if language_code:
+        params["language_code"] = [value.strip() for value in language_code[:25] if value.strip()]
+    if cursor:
+        params["cursor"] = cursor
     return await _get("/public/v2/livestreams", params)
+
+
+@mcp.tool()
+async def kick_get_channel(slug: str) -> dict[str, Any]:
+    """Consulta información pública de un canal usando su nombre de usuario/slug."""
+    clean_slug = slug.strip().lower().lstrip("@")
+    if not clean_slug:
+        return {"ok": False, "error": "Debes indicar el nombre del canal."}
+    return await _get("/public/v1/channels", {"slug": clean_slug})
 
 
 @mcp.tool()
