@@ -132,9 +132,6 @@ async def kick_get_user_livestreams(user_ids: list[int]) -> dict[str, Any]:
         return {"ok": True, "data": response.json()}
 
 
-if __name__ == "__main__":
-    mcp.run()
-
 
 @mcp.tool()
 async def lyxel_probe_video(video_path: str) -> dict[str, Any]:
@@ -189,3 +186,7 @@ async def lyxel_auto_edit(
         return auto_edit_video(video_path, output_dir, clip_seconds, top_n, model_size, language)
     except Exception as exc:
         return {"ok": False, "error": str(exc)}
+
+
+if __name__ == "__main__":
+    mcp.run()
