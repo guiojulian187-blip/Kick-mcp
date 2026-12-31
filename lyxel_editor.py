@@ -193,3 +193,36 @@ def render_clip(
         "resolution": f"{width}x{height}", "subtitles_burned_in": has_subs,
         "subtitle_file": str(srt) if has_subs else None,
     }
+
+
+def auto_edit_video(
+    video_path: str,
+    output_dir: str,
+    clip_seconds: int = 35,
+    top_n: int = 5,
+    model_size: str = "tiny",
+    language: str = "es",
+) -> dict[str, Any]:
+    """Analyze once, then render the top non-overlapping moments as vertical MP4 files."""
+    result = analyze_video(
+        video_path, clip_seconds=clip_seconds, model_size=model_size,
+        language=language, top_n=top_n,
+    )
+    folder = Path(output_dir).expanduser().resolve()
+    folder.mkdir(parents=True, exist_ok=True)
+    exports = []
+    for index, moment in enumerate(result.get("highlights", []), 1):
+        target = folder / f"lyxel_clip_{index:02d}_{int(moment['start'])}s.mp4"
+        rendered = render_clip(
+            video_path, str(target), moment["start"], moment["duration"],
+            transcript=result.get("transcript", []),
+        )
+        exports.append({**moment, **rendered})
+    return {
+        "ok": True,
+        "video": result.get("video"),
+        "ranking_method": result.get("ranking_method"),
+        "exported_count": len(exports),
+        "exports": exports,
+        "note": "Revisa los clips antes de publicarlos; la puntuación es orientativa.",
+    }
