@@ -65,6 +65,7 @@ Configura tu cliente MCP para ejecutar python /ruta/completa/Kick-mcp/server.py 
 | lyxel_probe_video | Leer metadatos de un vídeo local |
 | lyxel_find_highlights | Transcribir y proponer momentos destacados |
 | lyxel_render_clip | Exportar un clip vertical con audio normalizado y subtítulos |
+| lyxel_auto_edit | Analizar una grabación y exportar automáticamente los mejores clips |
 
 ### Flujo de edición
 
@@ -72,7 +73,7 @@ Configura tu cliente MCP para ejecutar python /ruta/completa/Kick-mcp/server.py 
 2. Ejecuta lyxel_probe_video para comprobar duración y resolución.
 3. Ejecuta lyxel_find_highlights con el archivo local. El modelo tiny reduce consumo de RAM/CPU.
 4. Revisa las marcas de tiempo sugeridas.
-5. Ejecuta lyxel_render_clip con el inicio, duración y transcripción devuelta para crear el MP4 vertical.
+5. Ejecuta lyxel_render_clip con el inicio, duración y transcripción devuelta para crear un MP4 vertical.\n\nTambién puedes usar lyxel_auto_edit para analizar y exportar en una sola operación los mejores 5 clips (ajustable), listos en formato vertical.
 
 ## Seguridad y privacidad
 
