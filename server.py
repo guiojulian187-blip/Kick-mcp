@@ -1,9 +1,7 @@
-"""Kick MCP: read-only tools for Kick's documented public API.
+"""Kick API tools plus Lyxel Pro Editor tools for authorized local recordings.
 
-VOD and clip downloads are intentionally not implemented here: Kick's
-official public API currently documents no VOD/clip listing or download
-endpoints. Keep any future downloader as a separate, clearly identified
-adapter and respect Kick's terms and creator permissions.
+Kick's documented public API does not expose VOD/clip downloads. Lyxel edits
+local files supplied by the user or obtained through an authorized source.
 """
 from __future__ import annotations
 
